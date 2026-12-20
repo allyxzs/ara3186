@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3186 · Hash Integrity Checker</title>
+<meta name="description" content="Hash text or a file locally and compare with a known hash.">
+<style>:root{--bg:#141c14;--a1:#86efac;--a2:#f87171;--ink:#f0fdf4;--paper:#223322}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}button.ghost{background:transparent;color:var(--a1);border:1px solid var(--a1)}
+input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number],input[type=checkbox],input[type=radio],input[type=color]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.grid2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.card{border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:.8rem;padding:.7rem .9rem;margin:.5rem 0}
+.chip{display:inline-block;border:1px solid var(--a1);color:var(--a1);border-radius:2rem;padding:.05rem .6rem;margin:.15rem;font-size:.85rem}
+.ok{color:#4ade80}.warn{color:#fbbf24}.err{color:#f87171}
+ul.clean{list-style:none;padding:0}ul.clean li{padding:.35rem 0;border-top:1px dashed color-mix(in srgb,var(--a1) 40%,transparent)}
+table{border-collapse:collapse;max-width:100%}td,th{padding:.3rem .6rem;border:1px solid var(--a2);overflow-wrap:anywhere}
+.diff-add{background:rgba(74,222,128,.18)}.diff-del{background:rgba(248,113,113,.18)}
+footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+</style>
+</head>
+<body data-layout="dashboard">
+<header>
+<div class="icon" aria-hidden="true">🔐 🛡️</div>
+<p class="kicker">ARA 3186 · 31xx · <span id="groupName"></span></p>
+<h1 id="agentName"></h1>
+<p class="tag" id="tagline"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="toolTitle"><h2 id="toolTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="ara3186"></div></section>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle"></h2><ul class="clean" id="tips"></ul></section>
+<section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara3199"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara3186", "num": 3186, "ui": {"en": {"tool": "Tool", "tips": "Field tips", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "language": "Language", "privacy": "Local-first: your data, notes and language preference live only in this browser (localStorage). No account, no tracking, nothing is sent anywhere.", "hub": "Family hub"}, "pt": {"tool": "Ferramenta", "tips": "Dicas de campo", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "language": "Idioma", "privacy": "Local-first: seus dados, notas e preferência de idioma vivem só neste navegador (localStorage). Sem conta, sem rastreamento, nada é enviado a lugar algum.", "hub": "Hub da família"}, "es": {"tool": "Herramienta", "tips": "Consejos de campo", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "language": "Idioma", "privacy": "Local-first: tus datos, notas y preferencia de idioma viven solo en este navegador (localStorage). Sin cuenta, sin rastreo, nada se envía a ningún sitio.", "hub": "Centro de la familia"}}, "name": {"en": "Hash Integrity Checker", "pt": "Verificador de Integridade por Hash", "es": "Verificador de Integridad por Hash"}, "tagline": {"en": "Hash text or a file locally and compare with a known hash.", "pt": "Calcule o hash de texto ou arquivo localmente e compare.", "es": "Calcula el hash de texto o archivo localmente y compáralo."}, "group": {"en": "Backup & Security", "pt": "Backup e segurança", "es": "Copia de seguridad y seguridad"}, "tips": {"en": ["3 copies, 2 media, 1 offsite — then test a restore.", "A hash proves a file did not change; keep the hash elsewhere.", "Never store real passwords in a notes-style inventory."], "pt": ["3 cópias, 2 mídias, 1 fora do local — e teste uma restauração.", "Um hash prova que o arquivo não mudou; guarde o hash em outro lugar.", "Nunca guarde senhas reais num inventário de notas."], "es": ["3 copias, 2 medios, 1 fuera del sitio — y prueba una restauración.", "Un hash prueba que el archivo no cambió; guarda el hash en otro lugar.", "Nunca guardes contraseñas reales en un inventario de notas."]}, "toolTitle": {"en": "Hash integrity checker", "pt": "Verificador de integridade por hash", "es": "Verificador de integridad por hash"}, "toolDesc": {"en": "Hash typed text or a local file with SHA-256 and compare it with an expected hash.", "pt": "Calcule o hash de um texto ou arquivo local com SHA-256 e compare com o hash esperado.", "es": "Calcula el hash de un texto o archivo local con SHA-256 y compáralo con el hash esperado."}, "toolJs": "\nconst STR={en:{algo:\"Algorithm\",text:\"Text to hash\",textPh:\"Type or paste text here…\",hashText:\"Hash text\",file:\"…or choose a file (read locally, never uploaded)\",hashFile:\"Hash file\",result:\"Resulting hash\",expected:\"Expected hash (to compare)\",expectedPh:\"Paste the hash you expect…\",match:\"✅ Match — integrity confirmed.\",mismatch:\"❌ Different — the content does not match the expected hash.\",copy:\"Copy hash\",clear:\"Clear\",copied:\"Copied!\",noCrypto:\"This browser/context does not provide crypto.subtle (it needs a secure context such as HTTPS or localhost), so hashing is unavailable here. Nothing was sent anywhere.\",sha1Warn:\"SHA-1 is broken for security purposes — use it only to compare with legacy checksums, prefer SHA-256.\",hint:\"Everything is computed locally in your browser. Files are read on your device and never sent anywhere. A matching hash proves the content is identical to the original; it does not prove who created it.\",working:\"Computing…\",needText:\"Type some text first.\",needFile:\"Choose a file first.\",fileInfo:\"File\"},pt:{algo:\"Algoritmo\",text:\"Texto para calcular o hash\",textPh:\"Digite ou cole o texto aqui…\",hashText:\"Hash do texto\",file:\"…ou escolha um arquivo (lido localmente, nunca enviado)\",hashFile:\"Hash do arquivo\",result:\"Hash resultante\",expected:\"Hash esperado (para comparar)\",expectedPh:\"Cole o hash que você espera…\",match:\"✅ Igual — integridade confirmada.\",mismatch:\"❌ Diferente — o conteúdo não corresponde ao hash esperado.\",copy:\"Copiar hash\",clear:\"Limpar\",copied:\"Copiado!\",noCrypto:\"Este navegador/contexto não oferece crypto.subtle (ele exige contexto seguro, como HTTPS ou localhost), então o hash não está disponível aqui. Nada foi enviado para lugar nenhum.\",sha1Warn:\"SHA-1 está quebrado para fins de segurança — use só para comparar com checksums antigos, prefira SHA-256.\",hint:\"Tudo é calculado localmente no seu navegador. Arquivos são lidos no seu dispositivo e nunca enviados. Um hash igual prova que o conteúdo é idêntico ao original; não prova quem o criou.\",working:\"Calculando…\",needText:\"Digite algum texto primeiro.\",needFile:\"Escolha um arquivo primeiro.\",fileInfo:\"Arquivo\"},es:{algo:\"Algoritmo\",text:\"Texto para calcular el hash\",textPh:\"Escribe o pega el texto aquí…\",hashText:\"Hash del texto\",file:\"…o elige un archivo (leído localmente, nunca subido)\",hashFile:\"Hash del archivo\",result:\"Hash resultante\",expected:\"Hash esperado (para comparar)\",expectedPh:\"Pega el hash que esperas…\",match:\"✅ Igual — integridad confirmada.\",mismatch:\"❌ Diferente — el contenido no coincide con el hash esperado.\",copy:\"Copiar hash\",clear:\"Limpiar\",copied:\"¡Copiado!\",noCrypto:\"Este navegador/contexto no ofrece crypto.subtle (requiere un contexto seguro como HTTPS o localhost), así que el hash no está disponible aquí. Nada se envió a ningún lugar.\",sha1Warn:\"SHA-1 está roto para fines de seguridad — úsalo solo para comparar con checksums antiguos, prefiere SHA-256.\",hint:\"Todo se calcula localmente en tu navegador. Los archivos se leen en tu dispositivo y nunca se envían. Un hash igual prueba que el contenido es idéntico al original; no prueba quién lo creó.\",working:\"Calculando…\",needText:\"Escribe algún texto primero.\",needFile:\"Elige un archivo primero.\",fileInfo:\"Archivo\"}};\nconst s=STR[lang]||STR.en;\nconst esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\nlet st={algo:\"SHA-256\",expected:\"\"};\ntry{const p=JSON.parse(localStorage.getItem(NS+\"state\")||\"null\");if(p)st=Object.assign(st,p);}catch(e){}\nconst save=()=>{try{localStorage.setItem(NS+\"state\",JSON.stringify(st));}catch(e){}};\nconst hasCrypto=!!(window.crypto&&crypto.subtle&&crypto.subtle.digest);\nel.innerHTML=(hasCrypto?\"\":'<p class=\"err\"><strong>'+esc(s.noCrypto)+'<\/strong><\/p>')\n+'<label>'+esc(s.algo)+'<select id=\"algo\"><option>SHA-256<\/option><option>SHA-1<\/option><option>SHA-512<\/option><\/select><\/label>'\n+'<p id=\"sha1warn\" class=\"warn\" style=\"display:none\">'+esc(s.sha1Warn)+'<\/p>'\n+'<label>'+esc(s.text)+'<textarea id=\"txt\" rows=\"4\" placeholder=\"'+esc(s.textPh)+'\"><\/textarea><\/label>'\n+'<div class=\"row\"><button type=\"button\" id=\"ht\">'+esc(s.hashText)+'<\/button><\/div>'\n+'<label>'+esc(s.file)+'<input id=\"file\" type=\"file\"><\/label>'\n+'<div class=\"row\"><button type=\"button\" id=\"hf\">'+esc(s.hashFile)+'<\/button><span id=\"finfo\"><\/span><\/div>'\n+'<label>'+esc(s.result)+'<input id=\"out\" type=\"text\" class=\"mono\" readonly><\/label>'\n+'<label>'+esc(s.expected)+'<input id=\"exp\" type=\"text\" class=\"mono\" placeholder=\"'+esc(s.expectedPh)+'\"><\/label>'\n+'<p id=\"verdict\" class=\"big\"><\/p>'\n+'<div class=\"row\"><button type=\"button\" id=\"cp\">'+esc(s.copy)+'<\/button><button type=\"button\" class=\"ghost\" id=\"clr\">'+esc(s.clear)+'<\/button><span id=\"msg\" class=\"ok\"><\/span><\/div>'\n+'<p>'+esc(s.hint)+'<\/p>';\nconst q=id=>el.querySelector(\"#\"+id);\nq(\"algo\").value=st.algo;q(\"exp\").value=st.expected;\nfunction verdict(){\n const out=q(\"out\").value.trim().toLowerCase(),exp=q(\"exp\").value.trim().toLowerCase().replace(/\\s+/g,\"\");\n if(!out||!exp){q(\"verdict\").textContent=\"\";q(\"verdict\").className=\"big\";return;}\n const ok=out===exp;\n q(\"verdict\").textContent=ok?s.match:s.mismatch;\n q(\"verdict\").className=\"big \"+(ok?\"ok\":\"err\");\n}\nfunction syncWarn(){q(\"sha1warn\").style.display=q(\"algo\").value===\"SHA-1\"?\"\":\"none\";}\nq(\"algo\").addEventListener(\"input\",()=>{st.algo=q(\"algo\").value;save();syncWarn();});\nq(\"exp\").addEventListener(\"input\",()=>{st.expected=q(\"exp\").value;save();verdict();});\nsyncWarn();\nasync function digest(buf){\n const hash=await crypto.subtle.digest(q(\"algo\").value,buf);\n return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,\"0\")).join(\"\");\n}\nq(\"ht\").addEventListener(\"click\",async()=>{\n if(!hasCrypto)return;\n if(!q(\"txt\").value){q(\"msg\").textContent=s.needText;return;}\n q(\"msg\").textContent=s.working;\n q(\"out\").value=await digest(new TextEncoder().encode(q(\"txt\").value));\n q(\"msg\").textContent=\"\";verdict();\n});\nq(\"hf\").addEventListener(\"click\",async()=>{\n if(!hasCrypto)return;\n const f=q(\"file\").files&&q(\"file\").files[0];\n if(!f){q(\"msg\").textContent=s.needFile;return;}\n q(\"msg\").textContent=s.working;\n q(\"finfo\").textContent=s.fileInfo+\": \"+f.name+\" (\"+f.size+\" B)\";\n q(\"out\").value=await digest(await f.arrayBuffer());\n q(\"msg\").textContent=\"\";verdict();\n});\nq(\"cp\").addEventListener(\"click\",async()=>{if(!q(\"out\").value)return;\n try{await navigator.clipboard.writeText(q(\"out\").value);}catch(e){q(\"out\").select();document.execCommand(\"copy\");}\n q(\"msg\").textContent=s.copied;setTimeout(()=>q(\"msg\").textContent=\"\",2000);});\nq(\"clr\").addEventListener(\"click\",()=>{q(\"txt\").value=\"\";q(\"out\").value=\"\";q(\"exp\").value=\"\";q(\"file\").value=\"\";q(\"finfo\").textContent=\"\";st.expected=\"\";save();verdict();});\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.name[lang]}`;
+ $("#agentName").textContent=DATA.name[lang];
+ $("#groupName").textContent=DATA.group[lang];
+ $("#tagline").textContent=DATA.tagline[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#toolTitle").textContent=t.tool+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#tipsTitle").textContent=t.tips;
+ $("#tips").innerHTML=DATA.tips[lang].map(x=>`<li>${x}</li>`).join("");
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 3199";
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
